@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>몸이 마음에게 보내는 편지</title>
+<meta name="description" content="느낌 사전 · 몸 편지 읽기 6분 프로토콜 — 안전모드 연구소 무료 리소스">
+<style>
+:root{--bg:#F5F1E8;--card:#FFFDF8;--fill:#EDE7DA;--ink:#221F1A;--mute:#7E7668;--line:#E3DCCD;--ink2:#3B3328;--red:#B8472F;--red-soft:#F6E2DA;--sage:#4F7F63;--sage-soft:#E1EDE4;--gold:#B5832A;--serif:"Noto Serif KR","Apple SD Gothic Neo",serif;--sys:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#161411;--card:#1F1C17;--fill:#2A261F;--ink:#EEE8DC;--mute:#9C9385;--line:#352F26;--ink2:#D9D1C2;--red-soft:#3A241C;--sage-soft:#1E2F24}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sys)}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:600px;margin:0 auto;padding:0 18px 90px}
+header{padding:34px 0 18px;border-bottom:1px solid var(--line)}
+header .kicker{font:600 11.5px var(--sys);letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+header h1{margin:8px 0 6px;font:700 28px/1.3 var(--serif);letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);font-size:14px}
+header .by{margin-top:10px;font-size:12px;color:var(--mute)}
+.q{border-left:3px solid var(--red);padding:10px 14px;margin:18px 0;font:500 16px/1.6 var(--serif);background:var(--red-soft);border-radius:0 12px 12px 0}
+.q small{display:block;font:400 12px var(--sys);color:var(--mute);margin-top:4px}
+h2{font:700 20px/1.3 var(--serif);margin:34px 0 6px}
+.lead{color:var(--mute);font-size:14px;margin:0 0 14px}
+.tabs{display:flex;gap:6px;margin:16px 0 14px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.tabs button{border:0;background:var(--fill);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:700;font-size:13px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+/* dictionary */
+.dict{display:grid;gap:10px}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.fe{display:grid;gap:6px}
+.fe .hd{display:flex;align-items:baseline;gap:8px}.fe .hd b{font:700 17px var(--serif)}.fe .hd .lv{font-size:11px;color:var(--mute);background:var(--fill);border-radius:999px;padding:1px 8px}
+.fe dl{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;margin:0;font-size:13.5px}.fe dt{color:var(--mute)}.fe dd{margin:0}
+.fe .cmd{color:var(--red);font-weight:700}.fe .you{background:var(--sage-soft);border-radius:10px;padding:8px 10px;font-size:13px}
+/* protocol */
+.steps{display:grid;gap:8px}
+.st{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.st .n{width:40px;height:40px;border-radius:12px;background:var(--fill);display:grid;place-items:center;font:700 13px var(--sys);color:var(--ink2)}
+.st .t{font-weight:700}.st .d{font-size:13px;color:var(--mute)}.st .w{font-size:11px;color:var(--mute);white-space:nowrap}
+.st .ck{border:0;background:var(--fill);border-radius:10px;width:36px;height:36px;cursor:pointer;font-size:16px}
+.st.on .ck{background:var(--sage);color:#fff}
+.hsp{background:var(--ink);color:var(--bg);border-radius:16px;padding:16px 18px;font:500 15px/1.6 var(--serif);margin-top:14px}
+.hsp small{display:block;font:400 12px var(--sys);opacity:.7;margin-bottom:6px}
+/* reader */
+.rd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.rd .ask{font:700 17px var(--serif)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}.chips button{border:0;background:var(--fill);border-radius:999px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:13.5px}.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.out{background:var(--sage-soft);border-radius:12px;padding:12px 14px;font-size:14px;display:grid;gap:6px}
+.out b{font-family:var(--serif)}
+.primary{border:0;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px;font-weight:700;cursor:pointer}
+.ghost{border:0;background:var(--fill);border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:700;font-size:13px}
+textarea.t{width:100%;border:0;background:var(--fill);border-radius:12px;padding:11px 13px;min-height:64px;resize:vertical}
+.log{display:grid;gap:6px;font-size:13.5px}.log div{display:flex;gap:8px;border-top:1px solid var(--line);padding:7px 0}.log .d{color:var(--mute);white-space:nowrap}
+.src{font-size:12.5px;color:var(--mute);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.src a{color:inherit}
+footer{margin-top:24px;font-size:12px;color:var(--mute);text-align:center}
+.cta{margin-top:26px;background:var(--red-soft);border-radius:16px;padding:14px 16px;font-size:14px}
+.cta b{display:block;font:700 16px var(--serif);margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">Free resource · 안전모드 연구소</div>
+  <h1>몸이 마음에게 보내는 편지</h1>
+  <p>느낌 사전 · 몸 편지 읽기 6분 프로토콜</p>
+  <div class="by">안토니오 다마지오(신경과학자)의 느낌 이론을 일상 언어로. 읽는 데 7분, 쓰는 데 하루 6분.</div>
+</header>
+
+<div class="q">느낌은 몸이 마음에게 보내는 편지이자 명령이다.<br>나는 편지를 읽고 — 명령을 따를지는 내가 정한다.<small>이 페이지의 전부를 한 줄로 줄이면 이것.</small></div>
+
+<div class="tabs"><button data-v="why" aria-selected="true">왜</button><button data-v="dict" aria-selected="false">느낌 사전</button><button data-v="proto" aria-selected="false">6분 프로토콜</button><button data-v="read" aria-selected="false">편지 읽기</button></div>
+
+<section id="v-why">
+  <h2>느낌은 생각이 아니다</h2>
+  <p class="lead">다마지오의 순서는 우리가 믿는 것과 거꾸로다.</p>
+  <div class="card"><p style="margin:0 0 10px">우리는 마음이 먼저고 몸이 도구라고 믿는다. 진화는 반대다. 몸이 먼저 있었고, 몸의 상태를 더 잘 알기 위해 뇌가 생겼다. <b>느낌은 바깥 세계의 정보가 아니라 내 몸 상태의 보고서</b>다. 그래서 가장 중요한 느낌들은 전부 몸에 관한 것이다 — 배고픔, 목마름, 통증, 안녕, 아픔.</p>
+  <p style="margin:0 0 10px">정서와 느낌은 다르다. <b>정서</b>는 몸에서 먼저 일어나는 사건(심박, 열, 굳음)이고, <b>느낌</b>은 그 사건을 마음이 읽은 보고서다. "감정을 통제한다"고 할 때 우리가 만지는 건 보고서뿐이다. 보고서를 안 읽어도 몸은 그 상태 그대로다. 억누르면 교감신경은 오히려 올라간다(Gross 1998).</p>
+  <p style="margin:0">느낌에는 늘 방향이 있다. 쾌 아니면 불쾌. 그 방향이 곧 명령이다 — 피하라, 가라, 멈춰라, 머물러라. 느낌은 설명하지 않고 밀거나 당긴다. 그래서 느낌을 없애려는 건 배의 키를 뽑는 일이다. 결정을 못 하게 된 환자 엘리엇이 그 증거였다.</p></div>
+  <h2>안녕은 조용하다</h2>
+  <div class="card"><p style="margin:0">다마지오가 "늘 거기 있어서 당연하게 여기고 잊어버린다"고 한 느낌이 정확히 <b>안녕(well-being)</b>이다. 통증은 소리치고, 두려움은 두드리고, 안녕은 아무 말도 하지 않는다. 그래서 하루 중 몸이 괜찮았던 순간은 기록하지 않으면 없었던 일이 된다. 이 프로토콜의 마지막 단계가 밤에 그 편지를 찾아 읽는 이유다.</p></div>
+  <div class="hsp"><small>예민한 사람에게 한 줄</small>문제는 편지가 너무 많이 오는 게 아니다. 그건 수신기가 좋은 것이다. 문제는 편지를 전부 위협으로 읽는 해석이다. 편지는 많이 와도 된다. 읽는 법이 전부다.</div>
+</section>
+
+<section id="v-dict" hidden>
+  <h2>느낌 사전</h2>
+  <p class="lead">편지(느낌) → 몸의 신호 → 보고 내용 → 기본 명령 → 그리고 네가 정하는 것. 마지막 칸이 이성의 자리다.</p>
+  <div class="dict" id="dict"></div>
+</section>
+
+<section id="v-proto" hidden>
+  <h2>몸 편지 읽기 · 하루 6분</h2>
+  <p class="lead">오늘 한 것만 체크해요. 자정에 비워져요. 전부 못 해도 ①②만으로 하루가 달라져요.</p>
+  <div class="steps" id="steps"></div>
+  <div class="hsp"><small>순서가 중요한 이유</small>물·밥·잠이 해결되기 전의 감정 판단은 무효다. "다 싫다", "나는 안 돼"는 대개 ②층 편지(연료 부족)를 ③층 언어로 잘못 읽은 것이다.</div>
+</section>
+
+<section id="v-read" hidden>
+  <h2>지금 편지 한 통 읽기</h2>
+  <p class="lead">③ 이름 → ④ 명령 → ⑤ 결정. 30초.</p>
+  <div class="rd" id="rd"></div>
+  <h2 style="font-size:17px">오늘 읽은 편지</h2>
+  <div class="log" id="log"></div>
+  <h2 style="font-size:17px">⑥ 오늘 몸이 좋았던 순간 하나</h2>
+  <textarea class="t" id="well" placeholder="조용해서 잊히는 편지. 햇빛, 따뜻한 물, 숨이 길어진 순간…"></textarea>
+</section>
+
+<div class="cta"><b>이 페이지는 무료예요.</b>매일 찾아와서 편지를 읽어주고, 읽은 순간이 자산으로 쌓이는 다이어리는 「안전모드 다이어리」에서 준비 중이에요.</div>
+
+<div class="src">원전: 안토니오 다마지오 《데카르트의 오류》(1994) · 《The Feeling of What Happens》(1999) · 《느낌의 진화》(2017) · 《느끼고 아는 존재》(2021). 보강: Craig 2002, Critchley &amp; Garfinkel 2017(내수용감각), Lieberman 2007(정서 라벨링), Gross 1998(억제의 생리), Paulus &amp; Stein 2010(불안과 내수용 과민). 다마지오의 핵심 주장은 내수용감각 연구로 검증된 과학이고, 의식 이론·문화론은 아직 논쟁 중인 프레임입니다.</div>
+<footer>안전모드 연구소 · 생존모드에서 안전모드로 · 기록은 이 기기에만 저장돼요</footer>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(2,"0"),today=()=>{const d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
+const DICT=[
+["무거움 / 가벼움","①","전신 톤, 숨의 깊이, 어깨","지금 유기체의 전반 상태 (자원·회복)","무거움: 줄여라 / 가벼움: 가라","몸 체온계. 중요한 결정은 가벼운 날에."],
+["말라이즈 (찜찜·불쾌)","①","명치, 미세한 메스꺼움, 집중 안 됨","뭔가 맞지 않는다 (환경·관계·일)","피하라 / 바꿔라","어느 모서리인지 찾기. 원인 모르면 기록만."],
+["배고픔 · 목마름 · 피로","②","위, 입, 눈, 하품","연료·수분·수면 부족","먹어라 / 마셔라 / 자라","가장 먼저 처리. 이게 미해결이면 아래 느낌은 전부 왜곡된다."],
+["통증","②","국소 통증, 긴장","조직 손상 또는 그 예측","멈춰라 / 보호하라","재앙화 차단 + 의학적 체크. 둘 다."],
+["두려움","③","심박↑, 입 마름, 손땀, 위 조임","위협 예측 — 실제일 수도, 오경보일 수도","도망 / 얼어붙기","부담인가 흥분인가? 흥분+두려움이면 간다. 부담이면 단을 낮춘다."],
+["수치","③","얼굴 열, 시선 아래, 몸 작아짐","'나라는 존재가 잘못됐다'는 판정","숨어라","행동의 문제로 번역되나? 되면 보완 행동. 안 되면 존재의 문제가 아니다."],
+["분노","③","턱·주먹 조임, 열","경계 침범","밀어내라","말하기 전 날숨 둘. 명령은 보류, 경계는 문장으로."],
+["슬픔","③","가슴 무거움, 눈물, 느려짐","상실","멈춰 애도하라","따른다. 억누르면 몸은 그대로. 시간을 준다."],
+["안녕 · 기쁨","③","가슴 열림, 숨 길어짐, 웃음","상태가 좋다 — 지켜라","머물러라","기록. 안녕은 조용해서 잊힌다."]];
+$("#dict").innerHTML=DICT.map(([n,l,sig,rep,cmd,you])=>`<div class="card fe"><div class="hd"><b>${n}</b><span class="lv">${l}층</span></div><dl><dt>몸의 신호</dt><dd>${sig}</dd><dt>보고</dt><dd>${rep}</dd><dt>기본 명령</dt><dd class="cmd">${cmd}</dd></dl><div class="you">네가 정하는 것 · ${you}</div></div>`).join("");
+const STEPS=[["아침 ①","수신","눈 뜨기 전 손을 가슴에. 원초적 느낌 한 단어 — 무거움 / 가벼움 / 찜찜 / 평온. 고치지 않는다.","1분"],["아침 ②","②층 점검","배고픔·목마름·피로 중 미해결이 있나? 있으면 그것부터. ③층 느낌은 그다음에만 믿는다.","1분"],["낮 ③","이름 붙이기","느낌이 올라올 때 한 단어. 몸의 자리 한 곳. '편지 왔다.'","10초"],["낮 ④","명령 읽기","이 느낌이 시키는 것은? 도망 / 숨기 / 밀기 / 멈추기 / 머물기. 읽기만 한다.","10초"],["낮 ⑤","결정","따를까, 보류할까, 단을 낮출까 — 이성의 자리. 두려움엔 '부담 vs 흥분', 수치엔 '행동 vs 존재', 분노엔 '날숨 둘'.","30초"],["밤 ⑥","안녕 기록","오늘 몸이 좋았던 순간 하나. 조용해서 잊히는 편지.","2분"],["주 1회 ⑦","내수용 훈련","눈 감고 심박 세어 보기(손 안 대고) 또는 바디스캔 10분. 정확도보다 '안전하게 읽기'.","10분"]];
+const K="bl-v1";let S=(()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(_){return{}}})();const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(_){}};
+const day=()=>{const k=today();if(!S.days)S.days={};return S.days[k]||(S.days[k]={done:{},letters:[],well:""})};
+function renderSteps(){const D=day();$("#steps").innerHTML=STEPS.map((s,i)=>`<div class="st ${D.done[i]?"on":""}"><span class="n">${s[0]}</span><div><div class="t">${s[1]}</div><div class="d">${s[2]}</div></div><div style="display:grid;gap:4px;justify-items:end"><span class="w">${s[3]}</span><button class="ck" data-st="${i}">${D.done[i]?"✓":"○"}</button></div></div>`).join("")}
+const EMO=["두려움","수치","분노","슬픔","찜찜","무거움","기쁨","모르겠음"],CMD={"두려움":"도망 / 얼어붙기","수치":"숨어라","분노":"밀어내라","슬픔":"멈춰 애도하라","찜찜":"피하라 / 바꿔라","무거움":"줄여라","기쁨":"머물러라","모르겠음":"— (②층부터 확인)"},ASK={"두려움":"부담인가, 흥분인가?","수치":"행동의 문제인가, 존재의 문제인가?","분노":"날숨 둘. 경계를 문장으로 하면?","슬픔":"시간을 줄 수 있나?","찜찜":"어느 모서리인가 — 환경·관계·일?","무거움":"오늘 줄일 수 있는 것 하나는?","기쁨":"이 상태를 어떻게 지키나?","모르겠음":"물·밥·잠 중 빠진 건?"};
+const DEC=["따른다","보류한다","단을 낮춘다"];let R={emo:null,dec:null};
+function renderRd(){const r=$("#rd");if(!R.emo){r.innerHTML=`<div class="ask">③ 지금 올라온 느낌의 이름은?</div><div class="chips">${EMO.map(e=>`<button data-e="${e}">${e}</button>`).join("")}</div>`;return}
+  r.innerHTML=`<div class="ask">③ ${esc(R.emo)} <span style="font-size:12px;color:var(--mute);font-family:var(--sys)">편지 왔다.</span></div><div class="out"><div>④ 명령: <b>${CMD[R.emo]}</b></div><div>⑤ 질문: ${ASK[R.emo]}</div></div><div class="ask" style="font-size:15px">그래서 나는 —</div><div class="chips">${DEC.map(d=>`<button data-dec="${d}" aria-pressed="${R.dec===d}">${d}</button>`).join("")}</div><div style="display:flex;gap:6px"><button class="primary" id="rdSave" style="flex:1" ${R.dec?"":"disabled style='opacity:.5;flex:1'"}>읽었다</button><button class="ghost" id="rdX">처음</button></div>`}
+function renderLog(){const D=day();$("#log").innerHTML=D.letters.length?D.letters.slice().reverse().map(l=>`<div><span class="d">${l.t}</span><span>${esc(l.emo)} → ${esc(l.dec)}</span></div>`).join(""):`<div style="color:var(--mute);font-size:13px">아직 없어요. 편지는 하루에 몇 통이든 와요.</div>`;if(document.activeElement!==$("#well"))$("#well").value=D.well||""}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+  if(d.v){$$(".tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.v===d.v));["why","dict","proto","read"].forEach(v=>$("#v-"+v).hidden=v!==d.v);window.scrollTo({top:0});return}
+  if(d.st!==undefined){const D=day();D.done[d.st]=!D.done[d.st];save();renderSteps();return}
+  if(d.e){R={emo:d.e,dec:null};renderRd();return}
+  if(d.dec){R.dec=d.dec;renderRd();return}
+  if(b.id==="rdSave"&&R.dec){const D=day();D.letters.push({t:new Date().toTimeString().slice(0,5),emo:R.emo,dec:R.dec});D.done[2]=D.done[3]=D.done[4]=true;save();R={emo:null,dec:null};renderRd();renderLog();renderSteps();return}
+  if(b.id==="rdX"){R={emo:null,dec:null};renderRd()}});
+$("#well").addEventListener("input",e=>{const D=day();D.well=e.target.value;D.done[5]=!!e.target.value.trim();save();renderSteps()});
+renderSteps();renderRd();renderLog();
+})();
+</script>
+</body>
+</html>
